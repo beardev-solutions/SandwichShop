@@ -1,0 +1,430 @@
+{
+  "openapi" : "3.0.3",
+  "info" : {
+    "title" : "Shoe Store API.",
+    "description" : "An API for managing a shoe store's inventory.",
+    "version" : "2.0.0"
+  },
+  "servers" : [ {
+    "url" : "https://virtserver.swaggerhub.com/dhillondemos/Shoe-Store-API/1.0.0",
+    "description" : "SwaggerHub API Auto Mocking"
+  } ],
+  "security" : [ {
+    "bearerAuth" : [ ]
+  } ],
+  "tags" : [ {
+    "name" : "Shoes",
+    "description" : "Manage shoe inventory"
+  } ],
+  "paths" : {
+    "/shoes" : {
+      "get" : {
+        "tags" : [ "Shoes" ],
+        "summary" : "List shoes",
+        "operationId" : "listShoes",
+        "parameters" : [ {
+          "name" : "brand",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "default" : 20
+          }
+        }, {
+          "name" : "offset",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "default" : 0
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "A list of shoes",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Shoe"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "$ref" : "#/components/responses/BadRequest"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/Unauthorized"
+          }
+        }
+      },
+      "post" : {
+        "tags" : [ "Shoes" ],
+        "summary" : "Add a shoe to inventory",
+        "operationId" : "createShoe",
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/NewShoe"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "201" : {
+            "description" : "Shoe created",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Shoe"
+                }
+              }
+            }
+          },
+          "400" : {
+            "$ref" : "#/components/responses/BadRequest"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/Unauthorized"
+          }
+        }
+      }
+    },
+    "/shoes/brand/{brand}" : {
+      "get" : {
+        "tags" : [ "Shoes" ],
+        "summary" : "Get shoes by brand",
+        "operationId" : "getShoesByBrand",
+        "parameters" : [ {
+          "name" : "brand",
+          "in" : "path",
+          "description" : "Brand name to match",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string"
+          }
+        }, {
+          "name" : "limit",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "maximum" : 100,
+            "minimum" : 1,
+            "type" : "integer",
+            "default" : 20
+          }
+        }, {
+          "name" : "offset",
+          "in" : "query",
+          "required" : false,
+          "style" : "form",
+          "explode" : true,
+          "schema" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "default" : 0
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "Shoes matching the brand",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "type" : "array",
+                  "items" : {
+                    "$ref" : "#/components/schemas/Shoe"
+                  }
+                }
+              }
+            }
+          },
+          "400" : {
+            "$ref" : "#/components/responses/BadRequest"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/Unauthorized"
+          },
+          "404" : {
+            "$ref" : "#/components/responses/NotFound"
+          }
+        }
+      }
+    },
+    "/shoes/{shoeId}" : {
+      "get" : {
+        "tags" : [ "Shoes" ],
+        "summary" : "Get a shoe by ID",
+        "operationId" : "getShoe",
+        "parameters" : [ {
+          "name" : "shoeId",
+          "in" : "path",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "200" : {
+            "description" : "The shoe",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Shoe"
+                }
+              }
+            }
+          },
+          "401" : {
+            "$ref" : "#/components/responses/Unauthorized"
+          },
+          "404" : {
+            "$ref" : "#/components/responses/NotFound"
+          }
+        }
+      },
+      "delete" : {
+        "tags" : [ "Shoes" ],
+        "summary" : "Remove a shoe from inventory",
+        "operationId" : "deleteShoe",
+        "parameters" : [ {
+          "name" : "shoeId",
+          "in" : "path",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "responses" : {
+          "204" : {
+            "description" : "Shoe deleted"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/Unauthorized"
+          },
+          "404" : {
+            "$ref" : "#/components/responses/NotFound"
+          }
+        }
+      },
+      "patch" : {
+        "tags" : [ "Shoes" ],
+        "summary" : "Update a shoe's details or price",
+        "operationId" : "updateShoe",
+        "parameters" : [ {
+          "name" : "shoeId",
+          "in" : "path",
+          "required" : true,
+          "style" : "simple",
+          "explode" : false,
+          "schema" : {
+            "type" : "string",
+            "format" : "uuid"
+          }
+        } ],
+        "requestBody" : {
+          "content" : {
+            "application/json" : {
+              "schema" : {
+                "$ref" : "#/components/schemas/ShoeUpdate"
+              }
+            }
+          },
+          "required" : true
+        },
+        "responses" : {
+          "200" : {
+            "description" : "Shoe updated",
+            "content" : {
+              "application/json" : {
+                "schema" : {
+                  "$ref" : "#/components/schemas/Shoe"
+                }
+              }
+            }
+          },
+          "400" : {
+            "$ref" : "#/components/responses/BadRequest"
+          },
+          "401" : {
+            "$ref" : "#/components/responses/Unauthorized"
+          },
+          "404" : {
+            "$ref" : "#/components/responses/NotFound"
+          }
+        }
+      }
+    }
+  },
+  "components" : {
+    "schemas" : {
+      "Shoe" : {
+        "required" : [ "brand", "id", "model", "priceCents", "size" ],
+        "type" : "object",
+        "properties" : {
+          "id" : {
+            "type" : "string",
+            "format" : "uuid"
+          },
+          "brand" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "size" : {
+            "type" : "number",
+            "format" : "float",
+            "example" : 9.5
+          },
+          "color" : {
+            "type" : "string"
+          },
+          "priceCents" : {
+            "minimum" : 0,
+            "type" : "integer",
+            "description" : "Price in minor currency units (cents)"
+          },
+          "inStock" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "NewShoe" : {
+        "required" : [ "brand", "model", "priceCents", "size" ],
+        "type" : "object",
+        "properties" : {
+          "brand" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "size" : {
+            "type" : "number",
+            "format" : "float",
+            "example" : 9.5
+          },
+          "color" : {
+            "type" : "string"
+          },
+          "priceCents" : {
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "inStock" : {
+            "type" : "boolean",
+            "default" : true
+          }
+        }
+      },
+      "ShoeUpdate" : {
+        "type" : "object",
+        "properties" : {
+          "brand" : {
+            "type" : "string"
+          },
+          "model" : {
+            "type" : "string"
+          },
+          "size" : {
+            "type" : "number",
+            "format" : "float"
+          },
+          "color" : {
+            "type" : "string"
+          },
+          "priceCents" : {
+            "minimum" : 0,
+            "type" : "integer"
+          },
+          "inStock" : {
+            "type" : "boolean"
+          }
+        }
+      },
+      "Error" : {
+        "required" : [ "code", "message" ],
+        "type" : "object",
+        "properties" : {
+          "code" : {
+            "type" : "string"
+          },
+          "message" : {
+            "type" : "string"
+          }
+        }
+      }
+    },
+    "responses" : {
+      "BadRequest" : {
+        "description" : "Invalid request",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "Unauthorized" : {
+        "description" : "Missing or invalid credentials",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/Error"
+            }
+          }
+        }
+      },
+      "NotFound" : {
+        "description" : "Shoe not found",
+        "content" : {
+          "application/json" : {
+            "schema" : {
+              "$ref" : "#/components/schemas/Error"
+            }
+          }
+        }
+      }
+    },
+    "securitySchemes" : {
+      "bearerAuth" : {
+        "type" : "http",
+        "scheme" : "bearer",
+        "bearerFormat" : "JWT"
+      }
+    }
+  }
+}
